@@ -7,7 +7,7 @@ und eine Prüfung der Aussagen durch einen Menschen.
 
 Fall-Demo für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (`demos.html`): Gesamtstück der Linie zum Paket-Hub. Die Nachbarstücke der Linie sind noch nicht veröffentlicht, darum steht hier kein Link auf sie.
 
-**Ausgedachtes Modell, keine Branchendaten, kein digitaler Zwilling.** Alle Werte (Ring, Rutschen, Ziele, Räumzeit, Spitze, Frist) sind angenommen; nichts davon ist an einer Anlage gemessen. Die Zahlen zeigen, wie sich dieses Modell verhält.
+**Ausgedachtes Modell, keine Branchendaten, Parameter selbst gesetzt, nicht an eine reale Anlage angebunden.** Alle Werte (Ring, Rutschen, Ziele, Räumzeit, Spitze, Frist) sind angenommen; nichts davon ist an einer Anlage gemessen. Die Zahlen zeigen, wie sich dieses Modell verhält.
 Eine Aussage der Planung ist **widerlegt** (A2, nur für q unendlich), fünf weitere Teilerwartungen sind verfehlt (Abschnitt „Nicht bestätigt“); sie stehen hier und auf der Seite so, nicht umgedeutet.
 
 ## Warum dieses Problem
@@ -22,9 +22,19 @@ Gemessen wird in Prozentpunkten (Pp) aller Pakete; jede W-Zahl nennt ihren **Bez
 * **Vier Zellen:** gleichmäßige Ankünfte oder Spitze (Anteil φ der Pakete in einem Fenster der Breite w) mal gute oder schlechte Zuordnung. V_S, V_Z, V_SZ sind die Verspätungsanteile über dem Grundverlust V_G; **W = V_SZ − V_S − V_Z**. W ist **signifikant**, wenn |W| mindestens 1 Pp und mindestens 2 Standardfehler (SE) beträgt.
 * **Zuordnungen:** G (Zählgrenze 3 Ziele je Rutsche, die Last wird möglichst gleichmäßig verteilt), L (LPT ohne Zählgrenze), K (klumpend, extrem), Z (zufällig, die „schlechte“ Zuordnung), P. **Bezug G oder L:** gegen welche gute Zuordnung die Einzelverluste gemessen werden. Der Bezug ändert nur V_S und V_G; es gilt W_L − W_G = V_S(G) − V_S(L) (Test).
 * **Frist:** Sammelfrist D = P + δ mit Anlieferfenster P = 20000 Ticks, oder paketbezogener Spielraum τ (Verladung minus Ankunft größer als τ heißt verspätet).
-* **Messreihen:** vorgerechnet mit dem Kern dieser Demo, Zufalls-Seeds 11400 bis 11499 (100 Zufalls-Seeds; die Fluid-Gegenprobe nimmt die ersten 20). Die App rechnet im Lauf nur das Handbeispiel (Brüche, exakt); alle anderen Zahlen sind gespeichert (`data\*.json`) und mit `tools\dkg_make_raster.py`, `dkg_make_min.py` und `dkg_make_bestaetigung.py` (je `--check`) bitgleich neu erzeugbar.
+* **Messreihen:** vorgerechnet mit dem Kern dieser Demo, Zufalls-Seeds 11400 bis 11499 (100 Zufalls-Seeds; die Fluid-Gegenprobe nimmt die ersten 20). Die App rechnet im Lauf nur das Handbeispiel (Brüche, exakt) und die einzelnen Läufe der Draufsicht (ein Zufalls-Seed, siehe dort); alle anderen Zahlen sind gespeichert (`data\*.json`) und mit `tools\dkg_make_raster.py`, `dkg_make_min.py` und `dkg_make_bestaetigung.py` (je `--check`) bitgleich neu erzeugbar.
 * Der Kern ist in `KERN.md` ohne Bezug auf den Code beschrieben; eine nur nach diesem Text geschriebene schlichte Umsetzung gibt auf 120 Konfigurationen dieselben Zahlen (Test).
 * Die Formeln stehen im Expander „📐 Mathematische Formulierung“ der Seite.
+
+## Draufsicht
+
+Im Hauptbereich über den Reitern zeigt die Seite eine **Draufsicht mit Animation**: einen Ausschnitt von 300 Ticks eines einzelnen Laufs, abgespielt als Protokoll. Der Kern bleibt unverändert (`dkg_szene.py` liest nur das Protokoll des Laufs, Prüfsummen der Kerndateien im Test).
+
+* **Zwei Ringe nebeneinander** mit gemeinsamem Abspielregler; beide bekommen dieselben Ziele, dieselben Räumzeitfolgen und dieselbe Paketzahl (gepaarte Zufallsströme), bei gleicher Ankunftsart auch dieselben Ankünfte. Die Auswahl „Vergleich“ legt fest, was verglichen wird: „Beide mit Spitze: gute gegen schlechte Zuordnung“, „Gute Zuordnung: gleichmäßige Ankunft gegen Spitze“, „Schlechte Zuordnung: gleichmäßige Ankunft gegen Spitze“, „Gleichmäßig mit guter gegen Spitze mit schlechter Zuordnung“ oder „Ein Ring: Spitze mit schlechter Zuordnung“. ρ, q, die beiden Zuordnungen und δ kommen aus der Seitenleiste.
+* **Lauf:** ein Zufalls-Seed aus den ersten zehn der Messreihen (Zufalls-Seeds 11400 bis 11409), eine der Spitzenformen S1 bis S6 und die Frist (Sammelfrist oder paketbezogener Spielraum τ). Der Ausschnitt liegt um den Beginn oder das Ende der Spitze, um die erste Ankunft, die ihre Frist verfehlt, oder um die Ticks bis zur Sammelfrist.
+* **Zu sehen:** Ring mit Plätzen, Eingabestellen und Rutschen mit ihren Füllständen; jedes Paket in der Farbe seiner Zielrutsche; ein Paket mit gestricheltem Rand und „!“ verfehlt seine Frist. Eine Zeitleiste zeigt den ganzen Lauf mit Ankünften, Warteschlange, Spitzenfenster, Frist und der Lage des Ausschnitts. Zähler (angekommen, verspätet, aufgegeben, abgenommen, Verpasser, verladen, volle Rutschen) gelten **nur für den Ausschnitt**; „verspätet im System jetzt“ ist ein Bestand, keine Summe.
+* **Was die Draufsicht nicht ist:** Die Draufsicht zeigt einen einzelnen Lauf (ein Zufalls-Seed), keine Mittelwerte; sie rechnet nichts, sie spielt das Protokoll ab. W und die Verdikte stammen aus den vorgerechneten 100 Zufalls-Seeds; aus der Animation folgt keine neue Aussage. Das Verdikt unter der Animation ist das der vorgerechneten Messreihe zur gewählten Zelle (nur für die Spitzenform des Rasters und die Sammelfrist), nicht das dieses Laufs.
+* **Technik:** eine selbständige HTML-Seite (`dkg_draufsicht.html`, kein Aufruf nach außen, Zeichnung auf einer Canvas), über `st.iframe` eingebettet (dafür steht in `requirements.txt` eine Streamlit-Version, die diese Funktion hat). Die Auswertung der Szene steht in einem eigenen Block der Seite und wird in den Tests mit Node gegen die Zahlen der Szene geprüft; ohne Node wird dieser Test übersprungen.
 
 ## Begriffe
 
@@ -135,6 +145,9 @@ Andere Quellen sind nicht benutzt; die Modelle und Zahlen sind ausgedacht.
 | Bedeutung der Zählung (A10, A14, A17 bestätigen vorab erwartete Verfehlungen) und die Begriffsliste | `test_readme_sagt_was_die_zaehlung_bestaetigt_bedeutet`, `test_readme_begriffe_gleich_den_konstanten` |
 | Gipfel von W nicht von der Nachbarschaft unterscheidbar (q 1, q 2, q unendlich; Bezug L bei q unendlich) | `test_readme_a2_gipfel_nicht_von_der_nachbarschaft_unterscheidbar` |
 | A11: 20 Zufalls-Seeds, 35 Einstellungen | `test_readme_a11_nennt_seeds_und_einstellungen` |
+| Draufsicht: jedes Paket genau einmal, Ort gleich (Platz + t) mod L, Füllstand höchstens q, Zähler gleich Prüfer, Verspätung gleich der Frist-Definition des Kerns, gepaarte Ströme | `tests/test_szene.py` |
+| Draufsicht: Seite selbständig und ohne Aufruf nach außen, Zeichnung gegen die Szene mit Node geprüft | `tests/test_draufsicht.py` |
+| Draufsicht: Zahlen und Aussagen des Abschnitts „Draufsicht“ | `test_die_zahlen_des_readme_abschnitts_draufsicht_sind_die_konstanten` |
 | Diese Tabelle nennt nur vorhandene Tests | `test_tabelle_nennt_nur_vorhandene_tests` |
 | Die Messreihen sind bitgleich neu erzeugbar (`--check`, 13 Teile) | Messung dieser README (`tools\dkg_make_*.py --check`), nicht im Test; der Test rechnet Stichproben neu (`test_vorgerechnet.py`) |
 
@@ -163,7 +176,9 @@ Die Tests laufen mit `pytest tests/`. Einzelne Gesamtzahlen stehen nicht in dies
 | `dkg_pruefer.py`, `dkg_vorgaenger.py`, `dkg_ring_takt.py`, `dkg_takt.py`, `dkg_abschaltung.py` | Protokollprüfer, Lindley-Vorgänger, zweite Umsetzung auf dem Takt, Abschaltprüfung (nur Tests) |
 | `dkg_constants.py` | feste Annahmen, Raster, Farben (Teil des Kerns, Prüfsumme) |
 | `dkg_daten.py` | Zugriff auf die Messreihen in `data\` |
-| `dkg_presets.py` | Regler, Permalink, 8 Beispiele (Schnellstart in der Seitenleiste) |
+| `dkg_presets.py` | Regler, Permalink, 8 Beispiele (Schnellstart in der Seitenleiste), Auswahlen der Draufsicht |
+| `dkg_szene.py` | Draufsicht: macht aus dem Protokoll eines Laufs eine Szene (nur Lesen, der Kern bleibt unverändert) |
+| `dkg_draufsicht.html` | Draufsicht: selbständige Seite mit Animation (Canvas, ohne Aufruf nach außen) |
 | `dkg_visualization.py`, `dkg_layout.py` | Plotly-Abbildungen (Achsen gesperrt), fester Kopf |
 | `modul_frisch.py` | Hilfsmodule nach einem Update neu laden |
 | `data/` | vorgerechnete Messreihen (Raster, Fluid-Gegenprobe, Durchsatzmaß, feste Einstellungen, Aussagen) |
@@ -172,11 +187,11 @@ Die Tests laufen mit `pytest tests/`. Einzelne Gesamtzahlen stehen nicht in dies
 | `kern_abgleich_konfigs.json`, `kern_abgleich_erwartet.json` | 240 Konfigurationen des Abgleichs und ihre Prüfsummen (`tools/kern_abgleich.py`) |
 | `KERN.md`, `BAU_HYPOTHESEN.md`, `BAUSTAND.md` | Beschreibung des Kerns, festgeschriebene Hypothesen, Baustand |
 | `requirements.txt`, `requirements-dev.txt` | Laufzeit-Bibliotheken, Laufzeit plus pytest |
-| `tests/` | Orakel, Abschaltprüfung, Messreihen, Urteile, Aussagen, Presets, Layout, AppTest, Footer, Importe |
+| `tests/` | Orakel, Abschaltprüfung, Messreihen, Urteile, Aussagen, Presets, Layout, AppTest, Footer, Importe, Draufsicht (`test_szene.py`, `test_draufsicht.py` mit `draufsicht_pruefen.js`) |
 
 ## Bewusst nicht enthalten
 
-Überlaufrutsche, Rundenobergrenze, gemischte Räumzeiten je Rutsche, gestaffelte Fristen je Tor, Besetzungsregeln, ein Optimum der Eingabestellen und Daten einer realen Anlage. Ein Zufalls-Seed-Regler fehlt, weil die Messreihen vorgerechnet sind; die Seite rechnet nur das Handbeispiel.
+Überlaufrutsche, Rundenobergrenze, gemischte Räumzeiten je Rutsche, gestaffelte Fristen je Tor, Besetzungsregeln, ein Optimum der Eingabestellen und Daten einer realen Anlage. Ein Zufalls-Seed-Regler fehlt, weil die Messreihen vorgerechnet sind; die Seite rechnet nur das Handbeispiel und die einzelnen Läufe der Draufsicht.
 
 ## Lokal ausführen
 
@@ -194,6 +209,8 @@ streamlit run app.py
 pip install -r requirements-dev.txt
 pytest tests/ -v
 ```
+
+Die Prüfung der Zeichnung der Draufsicht braucht Node (`node` im Pfad); ohne Node wird sie übersprungen.
 
 Gebaut mit Streamlit und Plotly; SimPy dient nur der zweiten Umsetzung des Rings in den Tests und der Abschaltprüfung.
 

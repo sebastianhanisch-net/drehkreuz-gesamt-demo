@@ -1,6 +1,6 @@
 """Permalink (begrenzen), Presets (Schnellstart in der Seitenleiste) und die Regler der App (DEMO-PLAYBOOK §2 und §3).
 
-Die Regler wählen eine vorgerechnete Zelle der Messreihen in `data\\*.json` (Zufalls-Seeds 11400 bis 11499); die App rechnet im Lauf nichts außer dem Handbeispiel Teil A. Darum haben die Regler
+Die Regler wählen eine vorgerechnete Zelle der Messreihen in `data\\*.json` (Zufalls-Seeds 11400 bis 11499); die App rechnet im Lauf nichts außer dem Handbeispiel Teil A und den einzelnen Läufen der Draufsicht (Abschnitt unten). Darum haben die Regler
 feste Stützstellen (Auswahl statt freier Zahl). Die UI-Konstanten (Presets, Hilfetexte) stehen hier und nicht in `dkg_constants.py`: diese Datei gehört zum Kern und hat eine festgehaltene Prüfsumme."""
 
 from collections.abc import Callable
@@ -145,3 +145,29 @@ def sidebar_presets():
     for name in PRESETS:
         st.button(name, width="stretch", on_click=apply_preset, args=(name,), help=PRESET_HELP.get(name, ""), key=f"preset_{name}",
                   type="primary" if aktiv == name else "secondary")
+
+
+# ---- Draufsicht (Auswahl im Hauptbereich, nicht in der Seitenleiste; die UI-Konstanten stehen hier, weil `dkg_constants.py` eine Kern-Prüfsumme hat) ----------------------------------
+AUSSCHNITT_DAUER = 300                                              # Ticks des gezeigten Ausschnitts
+AUSSCHNITT_VORLAUF = {"beginn": 100, "ende": 150, "spaet": 100, "frist": AUSSCHNITT_DAUER}   # Ticks vor dem Anker (Beginn der Spitze, Ende der Spitze, erste verspätete Ankunft, Tick hinter der Sammelfrist)
+AUSSCHNITT_NAMEN = {"spaet": "erste Ankunft, die ihre Frist verfehlt", "ende": "Ende der Spitze", "beginn": "Beginn der Spitze", "frist": "Sammelfrist (die Ticks bis zu ihr)"}
+SEEDS_DRAUFSICHT = C.BAU_SEEDS[:10]                                 # Zufalls-Seeds der Draufsicht: die ersten zehn der Messreihen (der Lauf ist ein einzelner, keine Messreihe)
+TAU_STANDARD = 600                                                  # Spielraum τ der paketbezogenen Frist, wenn sie gewählt ist
+FRISTEN = ("Sammelfrist D = P + δ (δ aus der Seitenleiste)", "paketbezogen: Verladung höchstens τ nach der Ankunft")
+
+# Vergleich: je Ring (Zuordnung, mit Spitze); "bezug" ist die gute Zuordnung des Reglers „Bezug der Zuordnung“, "regel" die schlechte des Reglers „Schlechte Zuordnung“.
+VERGLEICHE = {
+    "zuordnung": ("Beide mit Spitze: gute gegen schlechte Zuordnung", (("bezug", True), ("regel", True))),
+    "spitze_gut": ("Gute Zuordnung: gleichmäßige Ankunft gegen Spitze", (("bezug", False), ("bezug", True))),
+    "spitze_schlecht": ("Schlechte Zuordnung: gleichmäßige Ankunft gegen Spitze", (("regel", False), ("regel", True))),
+    "beides": ("Gleichmäßig mit guter gegen Spitze mit schlechter Zuordnung", (("bezug", False), ("regel", True))),
+    "einzeln": ("Ein Ring: Spitze mit schlechter Zuordnung", (("regel", True),)),
+}
+
+
+def spitzenprofile() -> dict:
+    """Die Spitzenformen (φ, w) der festen Einstellungen S1 bis S6, nach Form zusammengefasst: {(φ, w): [Namen der Einstellungen]}; die erste ist die des Rasters (Reiter 1 und 2)."""
+    gruppen: dict = {}
+    for name, (_, phi, w, _) in C.FEST.items():
+        gruppen.setdefault((phi, w), []).append(name)
+    return gruppen

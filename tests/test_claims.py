@@ -124,6 +124,8 @@ EXTRA = {
     "240": "Konfigurationen des Abgleichs (kern_abgleich_konfigs.json)",
     "1.2": "ρ_nom des Durchsatzmaßes (dkg_make_min.py, Abschnitt 7.2 des BAUSTAND)",
     "35": "Nenner der Fluid-Gegenprobe (35 Einstellungen)",
+    "300": "Ticks des Ausschnitts der Draufsicht (dkg_presets.AUSSCHNITT_DAUER, geprüft in test_szene.py)",
+    "11409": "letzter der zehn Zufalls-Seeds der Draufsicht (dkg_presets.SEEDS_DRAUFSICHT, geprüft in test_szene.py)",
 }
 
 

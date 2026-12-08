@@ -2,7 +2,7 @@
 Sebastian Hanisch - Operations Research und Machine Learning
 
 Ausgedachtes Hub-Modell (keine Branchendaten). Die Messreihen sind vorgerechnet (`data\\*.json`, Zufalls-Seeds 11400 bis 11499, Werkzeuge in `tools\\`); die App liest sie und rechnet im Lauf
-nur das Handbeispiel Teil A (Brüche, Millisekunden). Verdikte kommen aus den reinen Funktionen in `dkg_evaluation.py`.
+nur das Handbeispiel Teil A (Brüche, Millisekunden) und die einzelnen Läufe der Draufsicht (ein Zufalls-Seed, `dkg_szene.py`). Verdikte kommen aus den reinen Funktionen in `dkg_evaluation.py`.
 
 Lauffähig mit: streamlit run app.py
 """
@@ -21,6 +21,7 @@ import dkg_evaluation as EV
 import dkg_fluid as FL
 import dkg_layout as LAY
 import dkg_presets as P
+import dkg_szene as SZ
 import dkg_visualization as VIS
 
 modul_frisch.aktualisieren(__file__)      # zweiter Aufruf: Stand der eben erst geladenen Hilfsmodule merken
@@ -90,7 +91,7 @@ st.html(LAY.kopf_css(LAY.dunkles_design()))
 with st.container(key="kopf"):
     st.title("Addieren sich Spitze und Zuordnung am Ringsorter?")
 st.markdown(
-    "**Ausgedachtes Modell, keine Branchendaten, kein digitaler Zwilling.** Ein Ringsorter verteilt Pakete auf %d Rutschen. Eine **Spitze** (Anlieferwelle) und eine **schlechte Zuordnung** der "
+    "**Ausgedachtes Modell, keine Branchendaten, Parameter selbst gesetzt, nicht an eine reale Anlage angebunden.** Ein Ringsorter verteilt Pakete auf %d Rutschen. Eine **Spitze** (Anlieferwelle) und eine **schlechte Zuordnung** der "
     "Ziele zu den Rutschen verspäten jede für sich einen Teil der Pakete. Die Frage: Ist der Verspätungsanteil bei beiden zugleich die **Summe** der Einzelverluste, und wovon hängt die "
     "Abweichung **W** ab? Jede W-Zahl nennt ihren **Bezug** (G oder L) und die Zahl der Zufalls-Seeds. Unten: die Annahmen, die Kernfragen mit Antwort, vier Reiter, der Block "
     "„Bestätigung auf frischen Zufalls-Seeds“, was nicht bestätigt wurde, und der Expander „📐 Mathematische Formulierung“." % C.N_RUTSCHEN)
@@ -134,6 +135,67 @@ st.markdown("**3. Wie sicher ist das?** Die Messreihen wurden auf frischen Zufal
 _uz = EV.urteile_zaehlung(AG)
 st.info("Von %d Aussagen: %s. Drei der bestätigten (A10, A14, A17) zählen nur deshalb als bestätigt, weil eine vorab erwartete Verfehlung eingetreten ist (N1-a; R3, R5, B2, N1-a, N5-b; N5-b). **Nicht bestätigt** ist vor allem, dass q unendlich einen Gipfel im Innern hat (Aussage A2, widerlegt); dazu sind fünf Teilerwartungen verfehlt (R3, R5, B2, N1-a, N5-b). Näheres im Block „Bestätigung auf frischen Zufalls-Seeds“ und unter „Nicht bestätigt und Grenzen“."
         % (len(AG), _uz["text"]))
+
+# ---- Draufsicht -----------------------------------------------------------------------------------------------------------------------------------
+
+
+@st.cache_data(show_spinner=False)
+def _szenen(rho, q, zellen, phi, w, zufalls_seed, frist, wahl):
+    """Läufe und Szenen der Draufsicht (je Ring ein Bruchteil einer Sekunde): die Szene bildet nur das Protokoll der Läufe ab, sie rechnet nichts Neues."""
+    return SZ.szenen_live(rho, q, list(zellen), phi, w, zufalls_seed, frist, wahl, P.AUSSCHNITT_DAUER, P.AUSSCHNITT_VORLAUF)
+
+
+def ring_titel(buchstabe: str, art: str, mit_spitze: bool) -> str:
+    return "%s, Zuordnung %s (%s)" % ("Spitze" if mit_spitze else "gleichmäßige Ankunft", buchstabe, "gut, Bezug" if art == "bezug" else "schlecht")
+
+
+st.markdown("## 🗺️ Draufsicht")
+profile = P.spitzenprofile()
+st.caption(
+    "Zwei Ringe nebeneinander mit gemeinsamem Abspielregler. Beide bekommen dieselben Ziele, dieselben Räumzeitfolgen und dieselbe Paketzahl (gepaarte Zufallsströme); bei gleicher Ankunftsart sind auch "
+    "die Ankünfte gleich. ρ, q, die beiden Zuordnungen und die Sammelfrist δ kommen aus der Seitenleiste.")
+_c1, _c2, _c3 = st.columns(3)
+with _c1:
+    dv_vergleich = st.selectbox("Vergleich", list(P.VERGLEICHE), key="dv_vergleich", format_func=lambda k: P.VERGLEICHE[k][0])
+    dv_seed = st.selectbox("Zufalls-Seed des Laufs", P.SEEDS_DRAUFSICHT, key="dv_seed", help="Die Draufsicht zeigt einen einzelnen Lauf, keine Messreihe; die Zufalls-Seeds sind die ersten der Messreihen.")
+with _c2:
+    dv_profil = st.selectbox("Spitzenform", list(profile), key="dv_profil",
+                             format_func=lambda pw: "%s: φ %s, w %s" % (", ".join(profile[pw]), EV.zahl(pw[0], 1), EV.zahl(pw[1], 1)),
+                             help="Anteil φ der Pakete im Spitzenfenster der Breite w (Anteil von P). Die erste Form ist die des Rasters der Reiter 1 und 2.")
+    dv_ausschnitt = st.selectbox("Ausschnitt um", list(P.AUSSCHNITT_NAMEN), key="dv_ausschnitt", format_func=P.AUSSCHNITT_NAMEN.get,
+                                 help="%d Ticks des Laufs; die Zeitleiste zeigt, wo sie liegen." % P.AUSSCHNITT_DAUER)
+with _c3:
+    dv_frist_art = st.radio("Frist", P.FRISTEN, key="dv_frist")
+    if dv_frist_art == P.FRISTEN[1]:
+        dv_tau = st.select_slider("Spielraum τ (Ticks)", options=C.TAUS, value=P.TAU_STANDARD, key="dv_tau")
+dv_frist = ("s", delta) if dv_frist_art == P.FRISTEN[0] else ("t", dv_tau)
+dv_zellen = tuple(((bezug if art == "bezug" else regel), mit) for art, mit in P.VERGLEICHE[dv_vergleich][1])
+dv_titel = [ring_titel(b_, art_, mit_) for b_, (art_, mit_) in zip((z[0] for z in dv_zellen), P.VERGLEICHE[dv_vergleich][1])]
+with st.spinner("Rechne die Läufe für die Draufsicht ..."):
+    dv = _szenen(rho, q, dv_zellen, dv_profil[0], dv_profil[1], dv_seed, dv_frist, dv_ausschnitt)
+_sz0 = dv["szenen"][0]
+_a, _b = _sz0["zeit"]["spitze"]
+if dv["wahl"] != dv_ausschnitt:
+    st.info("In keinem der gezeigten Läufe verfehlt ein Paket seine Frist; der Ausschnitt liegt deshalb am Ende der Spitze." if dv_ausschnitt == "spaet" else
+            "Die paketbezogene Frist hat keinen Zeitpunkt für alle Pakete; der Ausschnitt liegt deshalb am Ende der Spitze.")
+st.caption(
+    "Gezeigt wird ein einzelner Lauf (Zufalls-Seed %d, ρ %s, q %s, %d Pakete je Ring): die Ticks %d bis %d (%d Ticks, Ausschnitt um: %s). Das Spitzenfenster liegt bei den Ticks %d bis %d (φ %s, w %s). "
+    "Die Farbe eines Pakets ist seine Zielrutsche; bei zwei verschiedenen Zuordnungen hat dasselbe Ziel in beiden Ringen verschiedene Rutschen und Farben. Ein Paket mit gestricheltem Rand "
+    "verfehlt seine Frist (nicht verladen oder nach der Frist verladen; das steht im Protokoll des ganzen Laufs, im Ausschnitt ist die Frist meist noch nicht erreicht)."
+    % (dv_seed, EV.zahl(rho, 2), EV.q_text(q), _sz0["kopf"]["n"], _sz0["von"], _sz0["bis"] - 1, P.AUSSCHNITT_DAUER, P.AUSSCHNITT_NAMEN[dv["wahl"]], _a, _b,
+       EV.zahl(dv_profil[0], 1), EV.zahl(dv_profil[1], 1)))
+st.caption(
+    "Die Draufsicht zeigt einen einzelnen Lauf (ein Zufalls-Seed), keine Mittelwerte; sie rechnet nichts, sie spielt das Protokoll ab; Zähler gelten nur für diesen Ausschnitt. "
+    "W und die Verdikte stammen aus den vorgerechneten %d Zufalls-Seeds." % len(C.BAU_SEEDS))
+st.iframe(SZ.seite([(t_, s_) for t_, s_ in zip(dv_titel, dv["szenen"])], LAY.dunkles_design()), height="content")
+st.caption("Im ganzen Lauf (nicht nur im Ausschnitt) verfehlen ihre Frist: " + "; ".join(
+    "%s: %d von %d Paketen" % (t_, sum(s_["zeit"]["spaet"]), s_["kopf"]["n"]) for t_, s_ in zip(dv_titel, dv["szenen"])) + ". Das ist dieser eine Lauf, kein Mittel.")
+_pw = DA.r_punkt(q, rho, bezug, regel, delta)
+if dv_profil == list(profile)[0] and dv_frist[0] == "s" and _pw is not None:
+    st.markdown("**Verdikt der vorgerechneten Messreihe zu dieser Auswahl** (Zuordnung %s gegen Bezug %s, Spitzenform des Rasters, nicht dieser Lauf):" % (regel, bezug))
+    zeige(EV.verdikt_w(_pw["W"], _pw["se_W"], _pw["n_seeds"], bezug, EV.einstellung_text(rho, q, regel, delta), (_pw["V_S"], _pw["V_Z"])))
+else:
+    st.caption("Zu dieser Auswahl gibt es hier kein vorgerechnetes W (vorgerechnet ist die Spitzenform des Rasters mit Sammelfrist und den Zellen aus Reiter 1; für die festen Einstellungen S1 bis S6 steht W in Reiter 3).")
 
 # ---- Reiter ---------------------------------------------------------------------------------------------------------------------------------------
 
