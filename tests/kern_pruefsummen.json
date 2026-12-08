@@ -1,0 +1,8 @@
+{
+ "dkg_constants.py": "9ea1738a6a2e849879a6dc68fa3d42da659bad6b670937dd1bb01671f3995547",
+ "dkg_rng.py": "4c3ef52b39e19649e3fdf4f4a5f36a4d100ef0422760afb52cf19fc875f70d54",
+ "dkg_takt.py": "5499315e6cf9ad8cf43adaefc1d99d885b200b42f577c30d4c5935f0108b6d44",
+ "dkg_scenario.py": "2171584dd87b3c52b0a335ca3a887fb3b263de198ac5477d0346d6b92bd64d80",
+ "dkg_algorithm.py": "a046dc66e09f9bbea25faa6bdce88726a0f53a529d068cffbfd1f2de063853ef",
+ "dkg_rng.py#vorlage": "1e655c6b1e1450943d67a8891575a7209d22fc13cefc6fcca76a4b5128d5ac4e"
+}

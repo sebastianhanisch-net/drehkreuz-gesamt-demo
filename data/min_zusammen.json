@@ -1,0 +1,15 @@
+{
+"_meta":{"n_einstellungen":51,"n_seeds":100,"teil":"Überdeckung gesamt"},
+"boden":24,
+"boden_nur_wegen_mittel_der_minima":3,
+"kontrolle_add":{"lam_median":-3.9593643038969643e-17,"summe_nah":27},
+"kontrolle_min":{"lam_median":1.0,"minimum_nah":27},
+"lam_max":0.9928572595174776,
+"lam_min":0.19688875205639855,
+"lam_ueber_1":0,
+"lam_unter_0":0,
+"m2":{"additive_kontrolle":9,"gemessen":24},
+"median_ist_zahl":true,
+"w_x":{"n_struktur":27,"negativ":27,"sig_negativ":25,"sig_positiv":0,"teilweise_ueberdeckt":27},
+"zaehlung":{"klassen":{"Minimum-nah":17,"Summe-nah":10,"offen":0},"lam_median":0.6359861200493614,"m":51,"struktur":27,"text":"27 Strukturzellen von 51 Zellen; λ im Median 0,64; Minimum-nah 17, Summe-nah 10, offen 0"}
+}
