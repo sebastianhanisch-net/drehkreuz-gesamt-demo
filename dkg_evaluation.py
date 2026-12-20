@@ -309,10 +309,10 @@ def messung_text(nr: str, m: dict) -> str:
     if nr == "A7":
         return "%s; W: %s." % (m["zaehlung"]["text"], ", ".join("%s %s" % (s, zahl(w, 2, True)) for s, w in m["W"].items()))
     if nr == "A8":
-        return "Spearman von W je Zufalls-Seed mit m_Z/m_G: %s." % ", ".join("%s %s" % (s, zahl(r, 2, True)) for s, r in m["spearman"].items())
+        return "Spearman von W je Zufalls-Seed mit m_Z/m_G (Korrelation, keine Ursache): %s." % ", ".join("%s %s" % (s, zahl(r, 2, True)) for s, r in m["spearman"].items())
     if nr == "A9":
         vs = [e["V_S_dort"] for e in m["je_einstellung"].values()]
-        return ("τ = 19200: W = 0 in %d von 6; Vorzeichenwechsel im τ-Raster in %d von 6 (S3, S6); größtes W bei V_S zwischen %s und %s Pp in %d von 6." % (
+        return ("τ = 19200 (Nullkontrolle, kein Befund): W = 0 in %d von 6; Vorzeichenwechsel im τ-Raster in %d von 6 (S3, S6); größtes W bei V_S zwischen %s und %s Pp in %d von 6." % (
             m["n_tau19200_null"], m["n_vorzeichenwechsel"], zahl(min(vs), 1), zahl(max(vs), 1), m["n_uebergang"]))
     if nr == "A10":
         return "%s; W_X negativ in %d von %d (%d signifikant, %d positiv); Minimum-nah %d %%." % (

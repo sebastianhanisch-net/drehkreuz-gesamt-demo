@@ -57,7 +57,7 @@ Die Zahlen der Planungs-Vormessung gelten nur als Erwartung; in dieser README un
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Von 17 Aussagen: **14 bestätigt, 0 verschoben, 1 widerlegt, 2 nicht gemessen** (A15 und A16 sind Zitate ohne Messung). Drei der 14 (A10, A14, A17) zählen nur deshalb als bestätigt, weil eine vorab erwartete Verfehlung eingetreten ist (A10: N1-a; A14: R3, R5, B2, N1-a, N5-b; A17: N5-b): die Erwartung lautete „verfehlt“, siehe „Nicht bestätigt“. Alle Zahlen sind W in Pp aller Pakete, Zuordnung Z gegen Bezug G, q 2, Sammelfrist δ 400, 100 Zufalls-Seeds, wenn nichts anderes steht.
+Von 17 Aussagen: **14 bestätigt, 0 verschoben, 1 widerlegt, 2 nicht gemessen** (A15 und A16 sind Zitate ohne Messung). Drei der 14 (A10, A14, A17) zählen nur deshalb als bestätigt, weil eine vorab erwartete Verfehlung eingetreten ist (A10: N1-a; A14: R3, R5, B2, N1-a, N5-b; A17: N5-b): die Erwartung lautete „verfehlt“, siehe „Nicht bestätigt“. Die Zählung folgt aus der vorab festgelegten Zählregel und ist kein Gütemaß: fünf Teilerwartungen der Strukturlesart (R3, R5, B2, N1-a, N5-b) wurden verfehlt. Alle Zahlen sind W in Pp aller Pakete, Zuordnung Z gegen Bezug G, q 2, Sammelfrist δ 400, 100 Zufalls-Seeds, wenn nichts anderes steht.
 
 | Frage | Befund (Voraussetzung) |
 |---|---|
@@ -69,9 +69,9 @@ Von 17 Aussagen: **14 bestätigt, 0 verschoben, 1 widerlegt, 2 nicht gemessen** 
 | Hängt W am Bezug? | Ja. ρ 0,90, q 2: gegen G +4,76, gegen L +13,25 (Differenz +8,49); Gipfel gegen G bei ρ 0,80, gegen L bei ρ 0,90 (A17) |
 | Hängt W an der Zuordnung? | Ja. K bei q 2, Bezug G: ρ 0,65 +14,88 (Z: +1,35), ρ 0,90 −2,74, ρ 0,95 −7,59 |
 | Hilft eine längere Sammelfrist? | Sie verschiebt den Gipfel, sie beseitigt W nicht: Gipfel bei δ 400 bei ρ 0,80 (+7,16), bei δ 1500 bei ρ 0,90 (+6,86); bei ρ 0,75 +5,19 gegen +2,61 (SE 0,43) (A5) |
-| Wie viel Spielraum hat die Frist? | Sechs feste Einstellungen S1 bis S6: signifikant positiv in 4 von 6 (S2 +2,95, S3 +7,16, S5 +1,83, S6 +7,06), keine negativ; S1 +0,48 und S4 +0,51 im Boden (A7). Mit paketbezogener Frist: bei τ 19200 ist W = 0 in 6 von 6; S3 und S6 wechseln das Vorzeichen im τ-Raster (S3 −11,84 bei τ 150, +16,00 bei τ 4800) (A9) |
-| Welche Läufe machen es aus? | Spearman von W je Zufalls-Seed mit dem Verhältnis m_Z/m_G (größte Rutschenlast bei Z gegen die bei G): S2 +0,84, S3 +0,83, S6 +0,85 (A8) |
-| Reicht eine Fluid-Rechnung ohne Ring? | Je 20 Zufalls-Seeds (11400 bis 11419) und 35 Einstellungen (Varianten V1 bis V5 × sieben Auslastungen ρ 0,55 bis 1,15, siehe „Begriffe“). Bei q unendlich: Klasse (positiv, null, negativ) getroffen in 34 von 35 Einstellungen, mittlerer Abstand 0,15 Pp, Spearman +0,97; bei q 2 ist das Fluid kleiner als die Simulation in 15 von 15 signifikant positiven Einstellungen (A11) |
+| Wie viel Spielraum hat die Frist? | Sechs feste Einstellungen S1 bis S6: signifikant positiv in 4 von 6 (S2 +2,95, S3 +7,16, S5 +1,83, S6 +7,06), keine negativ; S1 +0,48 und S4 +0,51 im Boden (A7). Mit paketbezogener Frist: bei τ 19200 ist W = 0 in 6 von 6 (Nullkontrolle: ein so großer Spielraum macht die Frist unwirksam, kein Befund); S3 und S6 wechseln das Vorzeichen im τ-Raster (S3 −11,84 bei τ 150, +16,00 bei τ 4800) (A9) |
+| Mit welchen Läufen hängt es zusammen? | Rangkorrelation (Spearman) von W je Zufalls-Seed mit dem Verhältnis m_Z/m_G (größte Rutschenlast bei Z gegen die bei G): S2 +0,84, S3 +0,83, S6 +0,85 (A8); eine Korrelation, keine Ursache: beide hängen an der Last der Rutschen |
+| Reicht eine Fluid-Rechnung ohne Ring? | Je 20 Zufalls-Seeds (11400 bis 11419) und 35 Einstellungen (Varianten V1 bis V5 × sieben Auslastungen ρ 0,55 bis 1,15, siehe „Begriffe“). Bei q unendlich: Klasse (positiv, null, negativ) getroffen in 34 von 35 Einstellungen, mittlerer Abstand 0,15 Pp, Spearman +0,97; bei q 2 ist das Fluid kleiner als die Simulation in 15 von 15 signifikant positiven Einstellungen; Rang und Höhe trifft das Fluid bei endlichem q nicht (A11) |
 | Wie funktioniert der Mechanismus im kleinsten Fall? | Handbeispiel mit zwei Rutschen, Brüche, exakt: W = +10 Pp bei N 40 (Reserve), −35/3 Pp bei N 60 (Sättigung) (A12) |
 | Gilt das auch beim Durchsatz in Überlast? | 27 von 51 Einstellungen sind Strukturzellen (24 im Boden); W_X ist in 27 von 27 negativ, in 25 signifikant. Der Überdeckungsanteil λ liegt im Median bei 0,64; 17 Zellen sind Minimum-nah, 10 Summe-nah (A10) |
 
@@ -104,7 +104,7 @@ Der Kern wurde in fünf Prüfarten (T, Pr, V, S, Z; Tabelle) gegen eine andere R
 | S: Spitze aus oder an (Selbstvergleich) | 240 | 40 | 0 |
 | Z: Stromtrennung der Zuordnung (Selbstvergleich) | 240 | 40 | 0 |
 
-Negativkontrollen (der Baustein wird absichtlich verändert und muss auffallen): q endlich gegen den q-blinden Vorgänger weicht in 189 von 192 Konfigurationen ab (in 2 davon gab es keinen Verpasser), Spitze an gegen aus in 114 von 120, andere Zuordnung in 240 von 240.
+Negativkontrollen (der Baustein wird absichtlich verändert und muss auffallen): q endlich gegen den q-blinden Vorgänger weicht in 189 von 192 Konfigurationen ab; 2 der 192 Konfigurationen haben keinen Verpasser, dort kann q nichts ändern, Spitze an gegen aus in 114 von 120, andere Zuordnung in 240 von 240.
 S und Z sind Selbstvergleiche (derselbe Kern mit der Spitze bzw. der Zuordnung gewechselt); streng gegen eine unabhängige Rechnung gemessen sind T, Pr und V, und V nur bei q unendlich.
 
 ## Befunde und Korrekturen gegenüber der Vormessung

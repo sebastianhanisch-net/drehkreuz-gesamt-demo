@@ -237,7 +237,7 @@ def test_readme_abschaltpruefung_gleich_den_messreihen():
                        ("Z", "| Z: Stromtrennung der Zuordnung (Selbstvergleich) | %d | %d | %d |")):
         assert zeile % (m["konfigurationen"][art], m["zellen"][art], m["abweichungen"][art]) in README, art
     q, sp, zu = m["negativ"]["q"], m["negativ"]["spitze"], m["negativ"]["zuordnung"]
-    assert "weicht in %d von %d Konfigurationen ab (in %d davon gab es keinen Verpasser)" % tuple(q) in README
+    assert "weicht in %d von %d Konfigurationen ab; %d der %d Konfigurationen haben keinen Verpasser, dort kann q nichts ändern" % (q[0], q[1], q[2], q[1]) in README
     assert "Spitze an gegen aus in %d von %d, andere Zuordnung in %d von %d" % (*sp, *zu) in README
 
 
